@@ -91,7 +91,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
       ),
       buildTip(context),
       if (!isOutgoingOnly) buildIDBoard(context),
-      if (!isOutgoingOnly) buildPasswordBoard(context),
+      // if (!isOutgoingOnly) buildPasswordBoard(context),
       FutureBuilder<Widget>(
         future: Future.value(
             Obx(() => buildHelpCards(stateGlobal.updateUrl.value))),
@@ -129,7 +129,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     return ChangeNotifierProvider.value(
       value: gFFI.serverModel,
       child: Container(
-        width: isIncomingOnly ? 280.0 : 200.0,
+        width: isIncomingOnly ? 400.0 : 200.0,
         color: Theme.of(context).colorScheme.background,
         child: Stack(
           children: [
@@ -195,8 +195,8 @@ class _DesktopHomePageState extends State<DesktopHomePage>
         textBaseline: TextBaseline.alphabetic,
         children: [
           Container(
-            width: 2,
-            decoration: const BoxDecoration(color: MyTheme.accent),
+            // width: 2,
+            // decoration: const BoxDecoration(color: MyTheme.accent),
           ).marginOnly(top: 5),
           Expanded(
             child: Padding(
@@ -205,44 +205,52 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    height: 25,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          translate("ID"),
-                          style: TextStyle(
-                              fontSize: 14,
-                              color: Theme.of(context)
-                                  .textTheme
-                                  .titleLarge
-                                  ?.color
-                                  ?.withOpacity(0.5)),
-                        ).marginOnly(top: 5),
-                        buildPopupMenu(context)
-                      ],
-                    ),
+                    height: 5,
+                    // child: Row(
+                    //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //   crossAxisAlignment: CrossAxisAlignment.start,
+                    //   children: [
+                    //     Text(
+                    //       translate("ID"),
+                    //       style: TextStyle(
+                    //           fontSize: 14,
+                    //           color: Theme.of(context)
+                    //               .textTheme
+                    //               .titleLarge
+                    //               ?.color
+                    //               ?.withOpacity(0.5)),
+                    //     ).marginOnly(top: 5),
+                    //     //buildPopupMenu(context)
+                    //   ],
+                    // ),
                   ),
                   Flexible(
+                    child: MouseRegion(
+                    cursor: SystemMouseCursors.click,
                     child: GestureDetector(
-                      onDoubleTap: () {
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
                         Clipboard.setData(
                             ClipboardData(text: model.serverId.text));
                         showToast(translate("Copied"));
                       },
+                      child: IgnorePointer(
                       child: TextFormField(
                         controller: model.serverId,
                         readOnly: true,
+                        enableInteractiveSelection: false,
+                        textAlign: TextAlign.center,
                         decoration: InputDecoration(
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.only(top: 10, bottom: 10),
                         ),
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 50,
                         ),
                       ).workaroundFreezeLinuxMint(),
                     ),
+                    ),
+                  ),
                   )
                 ],
               ),
@@ -407,21 +415,21 @@ class _DesktopHomePageState extends State<DesktopHomePage>
                 ),
             ],
           ),
-          SizedBox(
-            height: 10.0,
-          ),
-          if (!isOutgoingOnly)
-            Text(
-              translate("desk_tip"),
-              overflow: TextOverflow.clip,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          if (isOutgoingOnly)
-            Text(
-              translate("outgoing_only_desk_tip"),
-              overflow: TextOverflow.clip,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+          // SizedBox(
+          //   height: 10.0,
+          // ),
+          // if (!isOutgoingOnly)
+          //   Text(
+          //     translate("desk_tip"),
+          //     overflow: TextOverflow.clip,
+          //     style: Theme.of(context).textTheme.bodySmall,
+          //   ),
+          // if (isOutgoingOnly)
+          //   Text(
+          //     translate("outgoing_only_desk_tip"),
+          //     overflow: TextOverflow.clip,
+          //     style: Theme.of(context).textTheme.bodySmall,
+          //   ),
         ],
       ),
     );
