@@ -2531,9 +2531,14 @@ pub fn load_custom_client() {
     if path.is_file() {
         let Ok(data) = std::fs::read_to_string(&path) else {
             log::error!("Failed to read custom client config");
-            return;
+            std::process::exit(1);
+            // return;
         };
         read_custom_client(&data.trim());
+    } else {
+        log::error!("Failed to find custom client config");
+        std::process::exit(1);
+        // return;
     }
 }
 
@@ -2616,16 +2621,19 @@ pub fn get_dst_align_rgba() -> usize {
 pub fn read_custom_client(config: &str) {
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
-        return;
+        std::process::exit(1);
+        // return;
     };
-    const KEY: &str = "5Qbwsde3unUcJBtrx9ZkvUmwFNoExHzpryHuPUdqlWM=";
+    const KEY: &str = "Ei97KQ0wadj9qFsQJar3zaOO/8PYMDppZ4vg0jIJU7w=";
     let Some(pk) = get_rs_pk(KEY) else {
         log::error!("Failed to parse public key of custom client");
-        return;
+        std::process::exit(1);
+        // return;
     };
     let Ok(data) = sign::verify(&data, &pk) else {
         log::error!("Failed to dec custom client config");
-        return;
+        std::process::exit(1);
+        // return;
     };
     let Ok(mut data) =
         serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(&data)
